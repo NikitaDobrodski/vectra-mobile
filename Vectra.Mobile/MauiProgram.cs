@@ -1,29 +1,41 @@
 ﻿using Microsoft.Extensions.Logging;
+using Vectra.Mobile.ViewModels;
+using Vectra.Mobile.Views;
 
-namespace Vectra.Mobile
+namespace Vectra.Mobile;
+
+public static class MauiProgram
 {
-    public static class MauiProgram
+    /// <summary>
+    /// Точка входа MAUI-приложения.
+    /// Здесь настраивается DI, шрифты и инфраструктура UI.
+    /// </summary>
+    public static MauiApp CreateMauiApp()
     {
-        /// <summary>
-        /// Это точка входа для приложения.
-        /// </summary>
-        /// <returns></returns>
-        public static MauiApp CreateMauiApp()
-        {
-            var builder = MauiApp.CreateBuilder();
-            builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular"); // добавляем шрифт
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold"); // добавляем шрифт
-                });
+        var builder = MauiApp.CreateBuilder();
+
+        builder
+            .UseMauiApp<App>()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
+
+        // =========================
+        // Dependency Injection
+        // =========================
+
+        // ViewModels
+        builder.Services.AddTransient<VectorListViewModel>();
+
+        // Views
+        builder.Services.AddTransient<VectorListPage>();
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+        builder.Logging.AddDebug();
 #endif
 
-            return builder.Build();
-        }
+        return builder.Build();
     }
 }
