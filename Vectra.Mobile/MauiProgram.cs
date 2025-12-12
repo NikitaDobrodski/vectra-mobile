@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using Vectra.Mobile.ViewModels;
 using Vectra.Mobile.Views;
+using Vectra.Infrastructure.DependencyInjection;
+using Microsoft.Maui.Storage;
 
 namespace Vectra.Mobile;
 
@@ -31,6 +33,17 @@ public static class MauiProgram
 
         // Views
         builder.Services.AddTransient<VectorListPage>();
+
+        // =========================
+        // Infrastructure (SQLite)
+        // =========================
+
+        var dbPath = Path.Combine(
+            FileSystem.AppDataDirectory,
+            "vectra.db");
+
+        builder.Services.AddInfrastructure(
+            $"Data Source={dbPath}");
 
 #if DEBUG
         builder.Logging.AddDebug();

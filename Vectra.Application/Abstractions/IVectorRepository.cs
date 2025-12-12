@@ -1,10 +1,10 @@
-﻿using System.Numerics;
-using Vectra.Domain.Entities;
+﻿using Vectra.Domain.Entities;
 
 namespace Vectra.Application.Abstractions;
 
 public interface IVectorRepository
 {
-    Task<IReadOnlyList<Vector>> GetAllAsync(CancellationToken ct);
-    Task AddAsync(Vector vector, CancellationToken ct);
+    void Add(Vector vector);
+    IReadOnlyList<Vector> GetAll();
+    void SaveChanges();
 }
